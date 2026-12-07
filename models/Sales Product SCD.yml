@@ -1,0 +1,41 @@
+unique_name: Sales Product SCD
+object_type: model
+label: Sales Product SCD
+description: "Sales Product SCD model with 3 metrics in folders SCD Metrics; fact datasets: factinternetsales_scd; dimensions: Date Dimension, Order Dimension SCD, Product SCD Dimension."
+dimensions: []
+metrics:
+  - unique_name: orderquantity_scd
+    folder: SCD Metrics
+  - unique_name: salesamount_scd
+    folder: SCD Metrics
+  - unique_name: lastproductunitprice_scd
+    folder: SCD Metrics
+  
+relationships:
+  - unique_name: factinternetsales_scd_Order_Dimension
+    from:
+      dataset: factinternetsales_scd
+      join_columns:
+        - salesorderlinenumber
+        - salesordernumber
+    to:
+      dimension: Order Dimension SCD
+      level: order_line_item_scd
+  - unique_name: factinternetsales_Product_Dimension
+    from:
+      dataset: factinternetsales_scd
+      join_columns:
+        - englishproductname
+      scd_column: orderdatekey
+    to:
+      dimension: Product SCD Dimension
+      level: product_scd
+  - unique_name: factinternetsales_scd_orderdatekey_to_Date Dimension_rpt_Day
+    from:
+      dataset: factinternetsales_scd
+      join_columns:
+        - orderdatekey
+    to:
+      dimension: Date Dimension
+      level: rpt_Day
+visible: true
